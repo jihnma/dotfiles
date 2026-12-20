@@ -4,6 +4,8 @@ macOS configs, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## Install
 
+Needs [Homebrew](https://brew.sh), which also brings in git via the Xcode Command Line Tools.
+
 ```sh
 git clone https://github.com/jihnma/dotfiles ~/.files
 cd ~/.files
@@ -16,7 +18,7 @@ mise install
 
 ## Git identity
 
-Kept out of this repo on purpose. `user.useConfigOnly = true` makes git refuse to commit until you supply one, so create `~/.config/git/config.local`:
+Not in this repo. Git refuses to commit until you create `~/.config/git/config.local`:
 
 ```ini
 [user]
@@ -31,4 +33,4 @@ Kept out of this repo on purpose. `user.useConfigOnly = true` makes git refuse t
 	gpgsign = true
 ```
 
-Commits are signed with an SSH key kept in 1Password (Settings → Developer → SSH agent). `signingkey` is the key's public half; add it to GitHub as a Signing Key so commits show as Verified.
+`signingkey` is the public key of an SSH key in 1Password, also added to GitHub as a Signing Key.
