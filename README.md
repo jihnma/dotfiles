@@ -4,17 +4,14 @@ macOS configs, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## Install
 
-Needs [Homebrew](https://brew.sh), which also brings in git via the Xcode Command Line Tools.
+Install [Homebrew](https://brew.sh) first; it also brings in git. Then:
 
 ```sh
 git clone https://github.com/jihnma/dotfiles ~/.files
-cd ~/.files
-brew bundle
-stow .
-mise install
+cd ~/.files && brew bundle && stow .
 ```
 
-`stow .` refuses to overwrite files that already exist: move them out of the way first.
+Stow refuses to overwrite files that already exist: move them out of the way first. mise installs node, python and the rest the first time you run them.
 
 ## Git identity
 
