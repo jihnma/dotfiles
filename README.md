@@ -34,3 +34,10 @@ Not in this repo. Git refuses to commit until you create `~/.config/git/config.l
 ```
 
 `signingkey` is the public key of an SSH key in 1Password, also added to GitHub as a Signing Key.
+
+## Fonts
+
+My preferred fonts:
+
+- [LythMonoSquare Nerd Font](https://github.com/why-trv/LythMono) for the terminal. Take the Nerd Font build, which has the prompt icon.
+- [Murecho](https://github.com/positype/Murecho-Project) for Japanese.
