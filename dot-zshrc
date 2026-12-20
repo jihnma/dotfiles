@@ -6,13 +6,11 @@ source /opt/homebrew/share/zsh-abbr/zsh-abbr.zsh
 
 export CLICOLOR=1
 
-pt_icon=
-
-PROMPT="%(?.%F{12}.%F{yellow})$pt_icon%f "
-autoload -Uz vcs_info
-autoload -Uz add-zsh-hook && add-zsh-hook precmd vcs_info
+autoload -Uz vcs_info add-zsh-hook
+add-zsh-hook precmd vcs_info
 zstyle ':vcs_info:*' enable git
 zstyle ':vcs_info:git:*' formats ' %F{cyan}[%b]%f'
 setopt PROMPT_SUBST
 
+PROMPT='%(?.%F{12}.%F{yellow})%f '
 RPROMPT='%F{8}%~%f${vcs_info_msg_0_}'
