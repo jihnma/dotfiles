@@ -17,8 +17,8 @@ default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = false
 
-# Workspaces 0, 4-7 stay alive even when empty
-persistent-workspaces = ["0", "4", "5", "6", "7"]
+# Workspaces 0, 3-6 stay alive even when empty
+persistent-workspaces = ["0", "3", "4", "5", "6"]
 
 on-mode-changed = ""
 focus-follows-mouse.enabled = false
@@ -60,17 +60,17 @@ gaps.outer.right =      0
 
     # Switch workspace
     ctrl-0 = 'workspace 0'
+    ctrl-3 = 'workspace 3'
     ctrl-4 = 'workspace 4'
     ctrl-5 = 'workspace 5'
     ctrl-6 = 'workspace 6'
-    ctrl-7 = 'workspace 7'
 
     # Move window to workspace
     ctrl-shift-0 = 'move-node-to-workspace 0'
+    ctrl-shift-3 = 'move-node-to-workspace 3'
     ctrl-shift-4 = 'move-node-to-workspace 4'
     ctrl-shift-5 = 'move-node-to-workspace 5'
     ctrl-shift-6 = 'move-node-to-workspace 6'
-    ctrl-shift-7 = 'move-node-to-workspace 7'
 
     # --- Kept from the default config ---
 
