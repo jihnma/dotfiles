@@ -1,0 +1,15 @@
+tap "nikitabobko/tap"
+
+brew "gh"
+brew "git"
+brew "helix"
+brew "mise"
+brew "stow"
+
+cask "1password"
+cask "nikitabobko/tap/aerospace"
+cask "claude-code"
+cask "helium-browser"
+cask "raycast"
+cask "rex-app"
+cask "spotify"

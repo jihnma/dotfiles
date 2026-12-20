@@ -5,14 +5,14 @@ macOS configs, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 ## Install
 
 ```sh
-brew install stow fzf gh helix mise zsh-abbr
-brew install --cask aerospace ghostty
-
-cd ~/dotfiles
+git clone https://github.com/jihnma/dotfiles ~/.files
+cd ~/.files
+brew bundle
 stow .
+mise install
 ```
 
-`.zshrc` sources zsh-abbr, fzf and mise directly, so it fails on every shell start until those exist.
+`stow .` refuses to overwrite files that already exist: move them out of the way first.
 
 ## Git identity
 
@@ -21,14 +21,14 @@ Kept out of this repo on purpose. `user.useConfigOnly = true` makes git refuse t
 ```ini
 [user]
 	name = Your Name
-	email = you@example.com
-	signingkey = ~/.ssh/id_ed25519
+	email = 12345+you@users.noreply.github.com
+	signingkey = ssh-ed25519 AAAA…
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	allowedSignersFile = ~/.config/git/allowed_signers
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
 [commit]
 	gpgsign = true
 ```
 
-Commits are signed with a plain SSH key, no agent. `allowed_signers` holds one `email ssh-ed25519 AAAA…` line per signer and stays local as well.
+Commits are signed with an SSH key kept in 1Password (Settings → Developer → SSH agent). `signingkey` is the key's public half; add it to GitHub as a Signing Key so commits show as Verified.

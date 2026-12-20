@@ -4,9 +4,13 @@ pnpm = 'latest'
 rust = { version = "latest", components = "rust-analyzer" }
 python = 'latest'
 go = 'latest'
+"npm:typescript" = 'latest'
+"npm:typescript-language-server" = 'latest'
+"npm:prettier" = 'latest'
+"npm:eslint" = 'latest'
+"npm:vscode-langservers-extracted" = '4.8'
 
 [settings]
-node.default_packages_file = '~/.config/mise/default-npm-packages'
 idiomatic_version_file_enable_tools = ["node", "pnpm", "python", "go"]
 
 [hooks]

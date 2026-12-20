@@ -1,56 +1,101 @@
+# AeroSpace config
+# Reference: https://nikitabobko.github.io/AeroSpace/guide
+# Default config: /Applications/AeroSpace.app/Contents/Resources/default-config.toml
 config-version = 2
 
-persistent-workspaces = ["1", "2", "3", "4"]
+after-startup-command = []
+start-at-login = false
+auto-reload-config = false
 
-[gaps]
-inner.horizontal = 8
-inner.vertical = 8
-outer.left = 8
-outer.right = 8
-outer.top = 8
-outer.bottom = 8
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = false
+
+# Workspaces 0, 4-7 stay alive even when empty
+persistent-workspaces = ["0", "4", "5", "6", "7"]
+
+on-mode-changed = ""
+focus-follows-mouse.enabled = false
+key-mapping.preset = 'qwerty'
+
+gaps.inner.horizontal = 0
+gaps.inner.vertical =   0
+gaps.outer.left =       0
+gaps.outer.bottom =     0
+gaps.outer.top =        0
+gaps.outer.right =      0
+
+# Spotify always opens on workspace 0
+[[on-window-detected]]
+    if.app-id = 'com.spotify.client'
+    run = 'move-node-to-workspace 0'
+
+# 1Password always floats
+[[on-window-detected]]
+    if.app-id = 'com.1password.1password'
+    run = 'layout floating'
 
 [mode.main.binding]
-ctrl-h = 'focus --boundaries all-monitors-outer-frame left'
-ctrl-j = 'focus --boundaries all-monitors-outer-frame down'
-ctrl-k = 'focus --boundaries all-monitors-outer-frame up'
-ctrl-l = 'focus --boundaries all-monitors-outer-frame right'
 
-ctrl-1 = 'workspace 1'
-ctrl-2 = 'workspace 2'
-ctrl-3 = 'workspace 3'
-ctrl-4 = 'workspace 4'
+    # Focus
+    ctrl-h = 'exec-and-forget ~/.config/aerospace/rex-nav.sh left'
+    ctrl-j = 'exec-and-forget ~/.config/aerospace/rex-nav.sh down'
+    ctrl-k = 'exec-and-forget ~/.config/aerospace/rex-nav.sh up'
+    ctrl-l = 'exec-and-forget ~/.config/aerospace/rex-nav.sh right'
 
-ctrl-shift-h = 'move left'
-ctrl-shift-j = 'move down'
-ctrl-shift-k = 'move up'
-ctrl-shift-l = 'move right'
+    # Move window
+    ctrl-shift-h = 'move left'
+    ctrl-shift-j = 'move down'
+    ctrl-shift-k = 'move up'
+    ctrl-shift-l = 'move right'
 
-ctrl-shift-1 = 'move-node-to-workspace --focus-follows-window 1'
-ctrl-shift-2 = 'move-node-to-workspace --focus-follows-window 2'
-ctrl-shift-3 = 'move-node-to-workspace --focus-follows-window 3'
-ctrl-shift-4 = 'move-node-to-workspace --focus-follows-window 4'
+    # Fullscreen toggle
+    ctrl-semicolon = 'fullscreen'
 
-ctrl-semicolon = 'fullscreen'
-ctrl-quote = 'layout tiles accordion'
-ctrl-shift-space = 'layout floating tiling'
+    # Switch workspace
+    ctrl-0 = 'workspace 0'
+    ctrl-4 = 'workspace 4'
+    ctrl-5 = 'workspace 5'
+    ctrl-6 = 'workspace 6'
+    ctrl-7 = 'workspace 7'
 
-ctrl-shift-minus = 'resize smart -50'
-ctrl-shift-equal = 'resize smart +50'
+    # Move window to workspace
+    ctrl-shift-0 = 'move-node-to-workspace 0'
+    ctrl-shift-4 = 'move-node-to-workspace 4'
+    ctrl-shift-5 = 'move-node-to-workspace 5'
+    ctrl-shift-6 = 'move-node-to-workspace 6'
+    ctrl-shift-7 = 'move-node-to-workspace 7'
 
-ctrl-shift-g = 'join-with right'
+    # --- Kept from the default config ---
 
-[workspace-to-monitor-force-assignment]
-1 = ['secondary', 'main']
+    # Layout
+    alt-slash = 'layout tiles horizontal vertical'
+    alt-comma = 'layout accordion horizontal vertical'
 
-[[on-window-detected]]
-if.app-id = 'com.1password.1password'
-run = ['layout floating']
+    # Resize
+    alt-minus = 'resize smart -50'
+    alt-equal = 'resize smart +50'
 
-[[on-window-detected]]
-if.app-id = 'com.spotify.client'
-run = ['move-node-to-workspace 4']
+    # Previous workspace / move workspace to next monitor
+    alt-tab = 'workspace-back-and-forth'
+    alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
-[[on-window-detected]]
-if.app-id = 'com.apple.finder'
-run = ['layout floating']
+    # Enter service mode
+    alt-shift-semicolon = 'mode service'
+
+[mode.service.binding]
+    esc = ['reload-config', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main'] # reset layout
+    f = ['layout floating tiling', 'mode main'] # toggle floating / tiling
+    backspace = ['close-all-windows-but-current', 'mode main']
+
+    ctrl-shift-h = ['join-with left', 'mode main']
+    ctrl-shift-j = ['join-with down', 'mode main']
+    ctrl-shift-k = ['join-with up', 'mode main']
+    ctrl-shift-l = ['join-with right', 'mode main']

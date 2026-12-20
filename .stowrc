@@ -2,3 +2,4 @@
 --dotfiles
 --no-folding
 --ignore=.stowrc
+--ignore=Brewfile
