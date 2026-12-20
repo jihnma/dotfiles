@@ -1,6 +1,9 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 eval "$(mise activate zsh)"
 
+export ABBR_SET_EXPANSION_CURSOR=1
+source /opt/homebrew/share/zsh-abbr/zsh-abbr.zsh
+
 export CLICOLOR=1
 
 pt_icon=

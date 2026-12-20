@@ -1,10 +1,12 @@
 tap "nikitabobko/tap"
+tap "olets/tap"
 
 brew "gh"
 brew "git"
 brew "helix"
 brew "mise"
 brew "stow"
+brew "olets/tap/zsh-abbr"
 
 cask "1password"
 cask "nikitabobko/tap/aerospace"

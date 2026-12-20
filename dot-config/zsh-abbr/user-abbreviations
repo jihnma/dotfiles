@@ -1,0 +1,4 @@
+abbr ls='ls -al'
+abbr cl='clear'
+abbr ca='caffeinate -dimu'
+abbr k9='kill -9 $(lsof -t -i:%)'
