@@ -17,8 +17,8 @@ default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = false
 
-# Workspaces 0, 3-6 stay alive even when empty
-persistent-workspaces = ["0", "3", "4", "5", "6"]
+# Workspaces `, 3-6 stay alive even when empty
+persistent-workspaces = ["`", "3", "4", "5", "6"]
 
 on-mode-changed = ""
 focus-follows-mouse.enabled = false
@@ -31,10 +31,10 @@ gaps.outer.bottom =     0
 gaps.outer.top =        0
 gaps.outer.right =      0
 
-# Spotify always opens on workspace 0
+# Spotify always opens on workspace `
 [[on-window-detected]]
     if.app-id = 'com.spotify.client'
-    run = 'move-node-to-workspace 0'
+    run = 'move-node-to-workspace "`"'
 
 # Rex always opens on workspace 3
 [[on-window-detected]]
@@ -64,14 +64,14 @@ gaps.outer.right =      0
     ctrl-semicolon = 'fullscreen'
 
     # Switch workspace
-    ctrl-0 = 'workspace 0'
+    ctrl-backtick = 'workspace "`"'
     ctrl-3 = 'workspace 3'
     ctrl-4 = 'workspace 4'
     ctrl-5 = 'workspace 5'
     ctrl-6 = 'workspace 6'
 
     # Move window to workspace
-    ctrl-shift-0 = 'move-node-to-workspace 0'
+    ctrl-shift-backtick = 'move-node-to-workspace "`"'
     ctrl-shift-3 = 'move-node-to-workspace 3'
     ctrl-shift-4 = 'move-node-to-workspace 4'
     ctrl-shift-5 = 'move-node-to-workspace 5'
