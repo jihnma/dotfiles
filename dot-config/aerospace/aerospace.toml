@@ -31,6 +31,10 @@ gaps.outer.bottom =     0
 gaps.outer.top =        0
 gaps.outer.right =      0
 
+# Workspace 4 lives on the secondary monitor when one is connected, else on main
+[workspace-to-monitor-force-assignment]
+    4 = ['secondary', 'main']
+
 # Spotify always opens on workspace `
 [[on-window-detected]]
     if.app-id = 'com.spotify.client'
