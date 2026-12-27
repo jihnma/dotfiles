@@ -17,8 +17,8 @@ default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = false
 
-# Workspaces `, 3-6 stay alive even when empty
-persistent-workspaces = ["`", "3", "4", "5", "6"]
+# Workspaces `, 2-6 stay alive even when empty
+persistent-workspaces = ["`", "2", "3", "4", "5", "6"]
 
 on-mode-changed = ""
 focus-follows-mouse.enabled = false
@@ -40,6 +40,11 @@ gaps.outer.right =      0
     if.app-id = 'com.spotify.client'
     run = 'move-node-to-workspace "`"'
 
+# Obsidian always opens on workspace 2
+[[on-window-detected]]
+    if.app-id = 'md.obsidian'
+    run = 'move-node-to-workspace 2'
+
 # Rex always opens on workspace 3
 [[on-window-detected]]
     if.app-id = 'com.superlogical.rex'
@@ -48,6 +53,11 @@ gaps.outer.right =      0
 # 1Password always floats
 [[on-window-detected]]
     if.app-id = 'com.1password.1password'
+    run = 'layout floating'
+
+# Finder always floats
+[[on-window-detected]]
+    if.app-id = 'com.apple.finder'
     run = 'layout floating'
 
 [mode.main.binding]
@@ -69,6 +79,7 @@ gaps.outer.right =      0
 
     # Switch workspace
     ctrl-backtick = 'workspace "`"'
+    ctrl-2 = 'workspace 2'
     ctrl-3 = 'workspace 3'
     ctrl-4 = 'workspace 4'
     ctrl-5 = 'workspace 5'
@@ -76,6 +87,7 @@ gaps.outer.right =      0
 
     # Move window to workspace
     ctrl-shift-backtick = 'move-node-to-workspace "`"'
+    ctrl-shift-2 = 'move-node-to-workspace 2'
     ctrl-shift-3 = 'move-node-to-workspace 3'
     ctrl-shift-4 = 'move-node-to-workspace 4'
     ctrl-shift-5 = 'move-node-to-workspace 5'
